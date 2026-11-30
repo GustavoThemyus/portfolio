@@ -507,7 +507,8 @@ export default function AsciiArt({
   return (
     <div
       ref={wrapRef}
-      className={className}
+      // the art is a picture: selecting text around it shouldn't paint a block over it
+      className={`select-none ${className}`}
       style={style}
       role={label ? "img" : undefined}
       aria-label={label}

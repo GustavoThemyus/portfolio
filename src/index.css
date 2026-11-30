@@ -115,6 +115,13 @@
     color: inherit;
   }
 
+  /* inverted selection; the alpha just under 1 stops Safari from making it translucent */
+  ::selection {
+    background-color: rgb(255 255 255 / 0.99);
+    color: #000;
+    text-shadow: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-copper);
     outline-offset: 2px;
