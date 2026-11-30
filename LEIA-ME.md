@@ -59,7 +59,7 @@ Cada projeto em `src/data/projects.ts` tem um `slug` (usado na URL `/projetos/<s
 
 ## Pendências de conteúdo
 
-O card "Site de fisioterapeuta" já tem uma descrição (escrita a partir dos prints enviados), mas ainda faltam `stack` (tecnologias usadas no site) e `repoUrl` (se houver repositório público), porque isso não dá para saber só pelas telas. Para completar, edite o objeto do projeto `"Site de fisioterapeuta"` em `src/data/projects.ts`.
+O card "Site de fisioterapeuta" tem a stack tirada do código do site. Falta só `repoUrl`, caso você queira mostrar o repositório. Para completar, edite o objeto do projeto `"Site de fisioterapeuta"` em `src/data/projects.ts`.
 
 ## Deploy na Vercel
 

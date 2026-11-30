@@ -170,6 +170,7 @@ export const projects: Project[] = [
     title: "Site de fisioterapeuta",
     description:
       "Site institucional para uma clínica de fisioterapia, com agendamento por WhatsApp, seletor de tratamentos por região do corpo e página sobre a profissional.",
+    stack: ["HTML", "TypeScript", "Vite", "Tailwind CSS"],
     stats: [
       { value: "7", label: "opções no seletor de tratamentos" },
       { value: "6", label: "seções no site" },
