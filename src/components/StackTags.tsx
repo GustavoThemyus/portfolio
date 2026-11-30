@@ -24,6 +24,7 @@ import {
   siVite,
   type SimpleIcon,
 } from "simple-icons"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import AsciiArt from "./AsciiArt"
 import Reveal from "./Reveal"
 import { drawIonicColumn } from "./ionicColumn"
@@ -140,26 +141,57 @@ const labelPosition: Record<Side, string> = {
   top: "bottom-full left-1/2 mb-3 -translate-x-1/2",
 }
 
+// hover and keyboard focus show the name; touch screens have neither, so a tap toggles it
 function TechTile({ tech, side }: { tech: Tech; side: Side }) {
   const name = tech.short ?? tech.name
+  const [open, setOpen] = useState(false)
+  const itemRef = useRef<HTMLLIElement>(null)
+  const labelRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const closeOutside = (e: PointerEvent) => {
+      if (!itemRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener("pointerdown", closeOutside)
+    return () => document.removeEventListener("pointerdown", closeOutside)
+  }, [open])
+
+  // nudge a centred label back inside the screen for tiles near its edges
+  useLayoutEffect(() => {
+    const label = labelRef.current
+    if (!label || side !== "top") return
+    label.style.marginLeft = ""
+    if (!open) return
+    const { left, right } = label.getBoundingClientRect()
+    const max = document.documentElement.clientWidth - 8
+    const shift = left < 8 ? 8 - left : right > max ? max - right : 0
+    if (shift) label.style.marginLeft = `${shift}px`
+  }, [open, side])
+
   return (
-    <li
-      tabIndex={0}
-      aria-label={tech.name}
-      className="group relative flex h-14 w-14 items-center justify-center rounded-xl border-2 border-slate bg-onyx/90 shadow-[0_0_0_1px_rgba(8,8,10,0.8)] transition-colors outline-none hover:border-copper focus-visible:border-copper lg:h-16 lg:w-16"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-silver transition-colors group-hover:fill-copper group-focus-visible:fill-copper lg:h-8 lg:w-8"
-        aria-hidden="true"
+    <li ref={itemRef} className={`group relative ${open ? "z-30" : ""}`}>
+      <button
+        type="button"
+        aria-label={tech.name}
+        onClick={() => setOpen((value) => !value)}
+        onBlur={() => setOpen(false)}
+        className={`relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-xl border-2 bg-onyx/90 shadow-[0_0_0_1px_rgba(8,8,10,0.8)] transition-colors outline-none hover:border-copper focus-visible:border-copper lg:h-16 lg:w-16 ${open ? "border-copper" : "border-slate"}`}
       >
-        <path d={tech.icon.path} />
-      </svg>
-      {tech.badge && (
-        <span className="absolute right-1 bottom-0.5 font-mono text-[9px] font-semibold text-copper">{tech.badge}</span>
-      )}
+        <svg
+          viewBox="0 0 24 24"
+          className={`h-7 w-7 transition-colors group-hover:fill-copper group-has-focus-visible:fill-copper lg:h-8 lg:w-8 ${open ? "fill-copper" : "fill-silver"}`}
+          aria-hidden="true"
+        >
+          <path d={tech.icon.path} />
+        </svg>
+        {tech.badge && (
+          <span className="absolute right-1 bottom-0.5 font-mono text-[9px] font-semibold text-copper">{tech.badge}</span>
+        )}
+      </button>
       <span
-        className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-nav border border-graphite bg-obsidian px-2 py-1 font-mono text-xs text-bone opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${labelPosition[side]}`}
+        ref={labelRef}
+        className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-nav border border-graphite bg-obsidian px-2 py-1 font-mono text-xs text-bone transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 ${open ? "opacity-100" : "opacity-0"} ${labelPosition[side]}`}
         aria-hidden="true"
       >
         {name}

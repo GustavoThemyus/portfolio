@@ -96,7 +96,7 @@ export const projects: Project[] = [
     title: "E-Commerce Full Stack",
     description:
       "Loja online com carrinho e checkout em PostgreSQL, em produção. Back-end em camadas de domínio, aplicação e infraestrutura, com autenticação JWT e RBAC por permissões.",
-    stack: ["Next.js", "Express", "Node.js", "PostgreSQL", "Supabase", "Tailwind CSS"],
+    stack: ["Next.js", "Express", "Node.js", "PostgreSQL", "Supabase", "Tailwind CSS", "Vercel"],
     stats: [
       { value: "136", label: "testes no back-end" },
       { value: "100%", label: "cobertura de linhas, ramos e funções" },
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     title: "Site de fisioterapeuta",
     description:
       "Site institucional para uma clínica de fisioterapia, com agendamento por WhatsApp, seletor de tratamentos por região do corpo e página sobre a profissional.",
-    stack: ["HTML", "TypeScript", "Vite", "Tailwind CSS"],
+    stack: ["HTML", "TypeScript", "Vite", "Tailwind CSS", "Cloudflare"],
     stats: [
       { value: "7", label: "opções no seletor de tratamentos" },
       { value: "6", label: "seções no site" },
