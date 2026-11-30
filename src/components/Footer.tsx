@@ -25,6 +25,14 @@ export default function Footer() {
           >
             <LinkedInIcon />
           </a>
+          <a
+            href="/CV-GustavoThemyus.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 rounded-buttons border border-paper-white px-5 py-2.5 font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+          >
+            Currículo
+          </a>
         </div>
 
         <p>Feito com React, Vite e Tailwind.</p>

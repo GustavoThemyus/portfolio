@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons"
 
 const links = [
   { href: "/#sobre", label: "Sobre" },
@@ -10,8 +11,8 @@ const links = [
 export default function Nav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-graphite bg-obsidian/90 backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-(--breakpoint-xl) items-center justify-between px-6 py-3 lg:max-w-[1216px]">
-        <Link to="/" className="text-lg font-semibold text-paper-white">
+      <nav className="mx-auto flex max-w-(--breakpoint-xl) items-center justify-between gap-3 px-6 py-3 lg:max-w-[1216px]">
+        <Link to="/" className="text-base font-semibold whitespace-nowrap text-paper-white sm:text-lg">
           Gustavo Themyus
         </Link>
 
@@ -28,14 +29,34 @@ export default function Nav() {
           ))}
         </ul>
 
-        <a
-          href="/CV-GustavoThemyus.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-buttons border border-paper-white px-5 py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
-        >
-          Currículo
-        </a>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <a
+            href="https://github.com/GustavoThemyus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Gustavo Themyus"
+            className="p-1.5 text-fog transition-colors hover:text-paper-white"
+          >
+            <GitHubIcon />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gustavothemyus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Gustavo Themyus"
+            className="p-1.5 text-fog transition-colors hover:text-paper-white"
+          >
+            <LinkedInIcon />
+          </a>
+          <a
+            href="/CV-GustavoThemyus.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 rounded-buttons border border-paper-white px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+          >
+            Currículo
+          </a>
+        </div>
       </nav>
     </header>
   )
