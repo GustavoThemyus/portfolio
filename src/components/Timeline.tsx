@@ -7,18 +7,20 @@ const atlasMask = "radial-gradient(ellipse 46% 78% at 56% 44%, black 72%, transp
 export default function Timeline() {
   return (
     <section id="trajetoria" className="relative mx-auto max-w-[1216px] px-6 py-10 md:py-14">
+      <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ TRAJETÓRIA ]</p>
+      <h2 className="mt-3 max-w-2xl text-[clamp(2rem,4vw,3.25rem)]">Trajetória</h2>
+
       <AsciiArt
         src="/images/atlas.jpg"
         cell={6}
+        compactCell={4}
         fit="contain"
         low={0.3}
         high={0.95}
         intensity={0.8}
-        className="pointer-events-none absolute top-10 right-0 bottom-10 hidden w-[440px] lg:block"
+        className="pointer-events-none relative mt-6 h-[420px] w-full overflow-hidden lg:absolute lg:top-10 lg:right-0 lg:bottom-10 lg:mt-0 lg:h-auto lg:w-[440px]"
         style={{ maskImage: atlasMask, WebkitMaskImage: atlasMask }}
       />
-      <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ TRAJETÓRIA ]</p>
-      <h2 className="mt-3 max-w-2xl text-[clamp(2rem,4vw,3.25rem)]">Trajetória</h2>
 
       <ol className="relative mt-10 max-w-2xl border-l border-graphite">
         {timelineItems.map((item, index) => (

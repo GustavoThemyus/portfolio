@@ -1,21 +1,21 @@
 import AsciiArt from "./AsciiArt"
 
-const heroMask = "linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 100%)"
-
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
       <AsciiArt
         src="/images/creation-of-adam.jpg"
         cell={8}
+        compactCell={3}
+        compactSrc="/images/creation-of-adam-contrast.jpg"
         low={0.36}
         high={0.92}
         intensity={0.7}
-        className="pointer-events-none absolute inset-0 opacity-35 md:opacity-100"
-        style={{ maskImage: heroMask, WebkitMaskImage: heroMask }}
+        // narrow screens: the whole fresco as a band above the text; wide screens: full background
+        className="pointer-events-none relative mt-[66px] aspect-[1600/726] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:[mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_72%,transparent_100%)]"
       />
 
-      <div className="relative mx-auto flex max-w-[1216px] flex-col justify-center px-6 pt-24 pb-10 md:pt-28 lg:min-h-[88vh] lg:pb-20">
+      <div className="relative mx-auto flex max-w-[1216px] flex-col justify-center px-6 pt-4 pb-10 lg:min-h-[88vh] lg:pt-28 lg:pb-20">
         <div>
           <p className="inline-block rounded-nav bg-obsidian/85 px-1.5 py-0.5 font-mono text-[13px] font-semibold tracking-[-0.02em] text-copper">
             [ DESENVOLVEDOR ]
@@ -32,7 +32,7 @@ export default function Hero() {
           />
 
           <p className="mt-5 max-w-xl text-lg text-bone [text-shadow:0_1px_14px_rgba(8,8,10,1)]">
-            Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, três deles com domínio
+            Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, dois deles com domínio
             próprio, testes automatizados e deploy contínuo.
           </p>
 

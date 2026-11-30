@@ -9,14 +9,16 @@ export default function Contact() {
       <AsciiArt
         src="/images/hands.jpg"
         cell={7}
+        compactCell={3}
+        compactSrc="/images/hands-contrast.jpg"
         low={0.38}
         high={0.92}
         intensity={0.8}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none relative aspect-[1000/649] w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto"
         style={{ maskImage: handsMask, WebkitMaskImage: handsMask }}
       />
 
-      <div className="relative mx-auto flex min-h-[420px] max-w-[1216px] flex-col justify-center px-6 py-16 md:min-h-[560px]">
+      <div className="relative mx-auto flex max-w-[1216px] flex-col justify-center px-6 pt-2 pb-12 lg:min-h-[560px] lg:py-16">
         <Reveal className="mx-auto max-w-2xl rounded-cards border border-graphite bg-obsidian/80 px-6 py-10 text-center backdrop-blur-sm md:px-10">
           <h2 className="text-[clamp(2rem,4vw,3.25rem)]">Vamos conversar.</h2>
           <p className="mt-4 text-base text-fog">

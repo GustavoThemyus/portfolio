@@ -8,6 +8,10 @@ interface AsciiArtProps {
   cell?: number
   // smaller cell used on high-density screens, where tiny glyphs stay crisp
   denseCell?: number
+  // smaller cell below the desktop layout, where the art is only as wide as the screen
+  compactCell?: number
+  // stronger-contrast picture for those narrow screens
+  compactSrc?: string
   zoom?: number
   fit?: "cover" | "contain"
   focusX?: number
@@ -174,6 +178,8 @@ export default function AsciiArt({
   draw,
   cell: baseCell = 8,
   denseCell,
+  compactCell,
+  compactSrc,
   zoom = 1,
   fit = "cover",
   focusX = 0.5,
@@ -198,9 +204,13 @@ export default function AsciiArt({
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const finePointer = window.matchMedia("(pointer: fine)").matches
-    const cell = denseCell && window.devicePixelRatio >= 2 ? denseCell : baseCell
+    const compact = compactCell && window.matchMedia("(max-width: 1023px)").matches
+    const cell = compact ? compactCell : denseCell && window.devicePixelRatio >= 2 ? denseCell : baseCell
     const cellW = cell * 0.62
     const cellH = cell
+    // tiny letters need more contrast and full strength for the figures to read
+    const contrast = compact ? gamma * 1.6 : gamma
+    const strength = compact ? 1 : intensity
     const font = `500 ${cell}px "Geist Mono", ui-monospace, monospace`
     let width = 0
     let height = 0
@@ -271,7 +281,7 @@ export default function AsciiArt({
       chars = new Array(cols * rows)
       for (let i = 0; i < cols * rows; i++) {
         const lum = (0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]) / 255
-        const v = Math.pow(Math.min(1, Math.max(0, (lum - low) / (high - low))), gamma)
+        const v = Math.pow(Math.min(1, Math.max(0, (lum - low) / (high - low))), contrast)
         values[i] = v
         chars[i] = v > EMPTY ? pickChar(v) : ""
       }
@@ -295,7 +305,7 @@ export default function AsciiArt({
       // scales with the letter's own brightness, so the picture keeps its contrast under the light
       const lv = Math.min(1, v * (1 + LIGHT_GAIN * light))
       const bucket = Math.round(lv * (BUCKETS - 1))
-      let alpha = (0.25 + 0.75 * (bucket / (BUCKETS - 1))) * (intensity + (1 - intensity) * 0.6 * light)
+      let alpha = (0.25 + 0.75 * (bucket / (BUCKETS - 1))) * (strength + (1 - strength) * 0.6 * light)
       ctx.fillStyle = COLORS[bucket]
       const x = (i % cols) * cellW
       const y = Math.floor(i / cols) * cellH
@@ -447,9 +457,10 @@ export default function AsciiArt({
       } catch {
         /* falls back to the system monospace */
       }
-      if (src) {
+      const source = (compact && compactSrc) || src
+      if (source) {
         try {
-          image = await loadImage(src)
+          image = await loadImage(source)
         } catch {
           return
         }
@@ -482,7 +493,7 @@ export default function AsciiArt({
       near.disconnect()
       io.disconnect()
     }
-  }, [src, draw, baseCell, denseCell, zoom, fit, focusX, focusY, low, high, gamma, intensity])
+  }, [src, draw, baseCell, denseCell, compactCell, compactSrc, zoom, fit, focusX, focusY, low, high, gamma, intensity])
 
   return (
     <div

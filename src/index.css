@@ -52,9 +52,11 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
   }
 
   body {
+    position: relative;
     margin: 0;
     background-color: var(--color-obsidian);
     color: var(--color-bone);
@@ -77,6 +79,22 @@
       radial-gradient(ellipse 950px 680px at 90% 8%, rgba(255, 240, 204, 0.1), transparent 74%),
       radial-gradient(ellipse 1050px 700px at 50% 55%, rgba(204, 145, 102, 0.09), transparent 72%),
       radial-gradient(ellipse 950px 600px at 10% 100%, rgba(255, 240, 204, 0.07), transparent 70%);
+  }
+
+  /*
+    Phones and tablets: a fixed layer stops short of Safari's toolbar there, leaving a dark
+    band, and the wide ellipses above light up the whole narrow screen. Instead the glow
+    scrolls with the page, sized to the screen width and repeated down it.
+  */
+  @media (max-width: 1023px) {
+    body::before {
+      position: absolute;
+      will-change: auto;
+      background-image:
+        radial-gradient(ellipse 90% 24% at 0% 28%, rgba(204, 145, 102, 0.1), transparent),
+        radial-gradient(ellipse 90% 24% at 100% 74%, rgba(255, 240, 204, 0.06), transparent);
+      background-size: 100% 1200px;
+    }
   }
 
   h1,
