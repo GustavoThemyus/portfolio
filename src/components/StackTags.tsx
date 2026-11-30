@@ -115,6 +115,22 @@ const others = [
 ]
 
 const columnMask = "linear-gradient(to bottom, black 70%, transparent 100%)"
+const bustMask = "linear-gradient(to bottom, black 65%, transparent 100%)"
+
+// the bust that stands between the two colonnades
+function Bust({ className }: { className: string }) {
+  return (
+    <AsciiArt
+      src="/images/bust.jpg"
+      cell={5}
+      fit="contain"
+      low={0.12}
+      high={0.9}
+      className={`pointer-events-none ${className}`}
+      style={{ maskImage: bustMask, WebkitMaskImage: bustMask }}
+    />
+  )
+}
 
 type Side = "left" | "right" | "top"
 
@@ -158,6 +174,8 @@ export default function StackTags() {
   return (
     <section className="mx-auto max-w-[1216px] px-6 py-10 md:py-14">
       <div className="relative hidden h-[640px] lg:block">
+        <Bust className="absolute top-[140px] left-1/2 h-[260px] w-[250px] -translate-x-1/2 xl:top-[150px] xl:h-[380px] xl:w-[320px]" />
+
         <div className="absolute inset-0 flex items-end justify-between">
           {[pillars.slice(0, 3), pillars.slice(3)].map((group, side) => (
             <div key={side} className="flex h-full items-end gap-10 xl:gap-14">
@@ -192,7 +210,7 @@ export default function StackTags() {
           ))}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-[24%] text-center">
+        <div className="pointer-events-none absolute inset-x-0 top-6 text-center">
           <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ STACK ]</p>
           <h2 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] text-copper [text-shadow:0_0_32px_rgba(204,145,102,0.35)]">
             Stack
@@ -211,6 +229,7 @@ export default function StackTags() {
       <div className="lg:hidden">
         <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ STACK ]</p>
         <h2 className="mt-3 text-[clamp(2rem,4vw,3.25rem)]">Stack</h2>
+        <Bust className="relative mx-auto mt-6 h-[320px] w-full max-w-[320px]" />
         <Reveal className="mt-8">
           <ul className="flex flex-wrap gap-3">
             {all.map((tech) => (

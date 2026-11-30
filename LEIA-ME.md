@@ -37,7 +37,7 @@ imageAlt: "Descrição curta da tela mostrada",
 
 ## Foto
 
-A foto usada no hero está em `public/photos/gustavo.jpg` e é desenhada em caracteres pelo componente `AsciiArt` em `src/components/Hero.tsx`. Para trocar, basta substituir esse arquivo (mesmo nome).
+A foto usada na seção Sobre está em `public/photos/gustavo.jpg` e é desenhada em caracteres pelo componente `AsciiArt` em `src/components/About.tsx`. Para trocar, basta substituir esse arquivo (mesmo nome).
 
 ## Arte clássica em caracteres
 
@@ -46,7 +46,7 @@ As figuras são imagens comuns convertidas em caracteres na hora, num `<canvas>`
 Abaixo de 1024px as artes viram faixas na largura da tela, com caracteres menores. O afresco e as mãos usam as versões `*-contrast.jpg` (mesma imagem com contraste local reforçado). Se trocar uma imagem, gere de novo a versão de contraste.
 
 - `creation-of-adam.jpg` e `hands.jpg` (recorte das mãos): Michelangelo, A Criação de Adão, Capela Sistina. Usadas no hero e no Contato.
-- `bust.jpg`: Busto de Aristófanes, Galeria Uffizi. Usado na seção Sobre.
+- `bust.jpg`: Busto de Aristófanes, Galeria Uffizi. Usado na seção Stack.
 - `atlas.jpg`: Atlas, gravura do livro Star Lore of All Ages (1911). Usado na Trajetória (só em telas grandes).
 
 As colunas jônicas da seção Stack não vêm de imagem: são desenhadas por código em `src/components/ionicColumn.ts`. Os logos de tecnologia vêm do pacote `simple-icons` (licença CC0).

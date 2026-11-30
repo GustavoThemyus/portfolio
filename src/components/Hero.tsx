@@ -87,33 +87,6 @@ export default function Hero() {
           <span className="h-8 w-px bg-gradient-to-b from-smoke to-transparent" aria-hidden="true" />
         </a>
       </div>
-
-      {/* on wide screens: low and aligned with the container edge, so the Creator stays visible */}
-      <div className="relative mx-auto mb-10 w-[280px] lg:absolute lg:right-[max(2rem,calc(50%-584px))] lg:bottom-8 lg:mb-0 lg:w-[220px] xl:w-[250px]">
-        <div className="rounded-cards p-px" style={{ backgroundImage: "var(--gradient-gilded)" }}>
-          <div className="bracket-panel relative overflow-hidden rounded-cards bg-onyx">
-            <span className="bracket-bl" />
-            <span className="bracket-br" />
-            <AsciiArt
-              src="/photos/gustavo.jpg"
-              cell={5}
-              denseCell={4}
-              zoom={1.3}
-              focusY={0.38}
-              low={0.08}
-              high={0.71}
-              gamma={0.85}
-              label="Retrato de Gustavo Themyus desenhado com caracteres"
-              className="aspect-[4/5] w-full"
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{ boxShadow: "inset 0 0 28px 6px rgba(4, 4, 6, 0.7)" }}
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-      </div>
     </section>
   )
 }
