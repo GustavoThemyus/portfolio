@@ -31,11 +31,11 @@ const BRIGHT = "ABCDEFGHKMNRSWXZ0123456789#%&@$"
 
 // copper -> gold -> cream, by brightness
 const RAMP: [number, number, number][] = [
-  [116, 68, 34],
-  [190, 118, 66],
-  [232, 168, 118],
-  [252, 212, 142],
-  [255, 246, 222],
+  [104, 60, 29],
+  [175, 107, 59],
+  [218, 157, 110],
+  [242, 201, 131],
+  [255, 241, 209],
 ]
 const BUCKETS = 48
 const COLORS = Array.from({ length: BUCKETS }, (_, b) => {
@@ -49,8 +49,8 @@ const COLORS = Array.from({ length: BUCKETS }, (_, b) => {
 
 const EMPTY = 0.06
 // applied to every picture: how much brighter, and how far lights and darks are pushed apart
-const EXPOSURE = 1.22
-const CONTRAST = 0.4
+const EXPOSURE = 1.11
+const CONTRAST = 0.2
 // phones have 3x screens: anything lower is stretched and blurs the small letters
 const MAX_DPR = 3
 // keeps large canvases within what mobile Safari can hold
@@ -314,7 +314,7 @@ export default function AsciiArt({
       // scales with the letter's own brightness, so the picture keeps its contrast under the light
       const lv = Math.min(1, v * (1 + LIGHT_GAIN * light))
       const bucket = Math.round(lv * (BUCKETS - 1))
-      let alpha = (0.4 + 0.6 * (bucket / (BUCKETS - 1))) * (strength + (1 - strength) * 0.6 * light)
+      let alpha = (0.32 + 0.68 * (bucket / (BUCKETS - 1))) * (strength + (1 - strength) * 0.6 * light)
       ctx.fillStyle = COLORS[bucket]
       const x = (i % cols) * cellW
       const y = Math.floor(i / cols) * cellH

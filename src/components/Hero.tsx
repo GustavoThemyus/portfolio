@@ -101,7 +101,7 @@ export default function Hero() {
               zoom={1.3}
               focusY={0.38}
               low={0.08}
-              high={0.76}
+              high={0.71}
               gamma={0.85}
               label="Retrato de Gustavo Themyus desenhado com caracteres"
               className="aspect-[4/5] w-full"
