@@ -37,8 +37,7 @@ export default function About() {
           className="pointer-events-none absolute inset-y-0 left-1/2 w-[340px] -translate-x-1/2 md:w-[460px]"
           style={{ maskImage: bustMask, WebkitMaskImage: bustMask }}
         />
-        <p className="relative font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ SOBRE ]</p>
-        <h2 className="relative mt-3 text-[clamp(2.5rem,6vw,4.5rem)] [text-shadow:0_2px_28px_rgba(8,8,10,0.95)]">
+        <h2 className="relative text-[clamp(2.5rem,6vw,4.5rem)] [text-shadow:0_2px_28px_rgba(8,8,10,0.95)]">
           Sobre mim
         </h2>
       </div>
