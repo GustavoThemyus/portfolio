@@ -1,0 +1,55 @@
+import AsciiArt from "./AsciiArt"
+import Reveal from "./Reveal"
+
+const handsMask = "radial-gradient(ellipse 70% 75% at 50% 50%, black 45%, transparent 100%)"
+
+export default function Contact() {
+  return (
+    <section id="contato" className="relative overflow-hidden">
+      <AsciiArt
+        src="/images/hands.jpg"
+        cell={7}
+        low={0.38}
+        high={0.92}
+        intensity={0.8}
+        className="pointer-events-none absolute inset-0"
+        style={{ maskImage: handsMask, WebkitMaskImage: handsMask }}
+      />
+
+      <div className="relative mx-auto flex min-h-[420px] max-w-[1216px] flex-col justify-center px-6 py-16 md:min-h-[560px]">
+        <Reveal className="mx-auto max-w-2xl rounded-cards border border-graphite bg-obsidian/80 px-6 py-10 text-center backdrop-blur-sm md:px-10">
+          <h2 className="text-[clamp(2rem,4vw,3.25rem)]">Vamos conversar.</h2>
+          <p className="mt-4 text-base text-fog">
+            Estou buscando minha primeira vaga como desenvolvedor júnior (web ou mobile). Se o seu time precisa de
+            alguém que entrega e aprende rápido, fale comigo.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="mailto:gustavothemyusflima@gmail.com"
+              className="rounded-buttons bg-paper-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+            >
+              gustavothemyusflima@gmail.com
+            </a>
+            <a
+              href="https://www.linkedin.com/in/gustavothemyus"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-buttons border border-paper-white px-6 py-3 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/GustavoThemyus"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-buttons border border-paper-white px-6 py-3 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+            >
+              GitHub
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-obsidian: #08080a;
+  --color-onyx: #040406;
+  --color-carbon: #121317;
+  --color-graphite: #1c1d22;
+  --color-slate: #2e3038;
+  --color-smoke: #464853;
+  --color-steel: #777a88;
+  --color-fog: #9194a1;
+  --color-mist: #acafb9;
+  --color-silver: #c7c9d1;
+  --color-bone: #e2e3e9;
+  --color-paper-white: #ffffff;
+  --color-copper: #cc9166;
+
+  /* Typography */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Border radius */
+  --radius-nav: 2px;
+  --radius-tags: 9999px;
+  --radius-cards: 10px;
+  --radius-buttons: 9999px;
+}
+
+:root {
+  --gradient-gilded: linear-gradient(
+    103deg,
+    rgb(174, 147, 87),
+    rgb(255, 240, 204) 40%,
+    rgb(174, 147, 87) 70%,
+    rgba(189, 157, 79, 0)
+  );
+  color-scheme: dark;
+}
+
+/*
+  Everything below is wrapped in Tailwind's layers on purpose: in Tailwind v4,
+  unlayered CSS always wins over `@layer utilities` no matter the specificity,
+  so a plain `a { color: inherit }` here would silently beat `text-black` on
+  every link. Layering these keeps utility classes able to override them.
+*/
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* fixed glow on its own composited layer: background-attachment: fixed repaints on every scroll */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    background-image:
+      radial-gradient(ellipse 1200px 760px at 20% -5%, rgba(204, 145, 102, 0.17), transparent 72%),
+      radial-gradient(ellipse 950px 680px at 90% 8%, rgba(255, 240, 204, 0.1), transparent 74%),
+      radial-gradient(ellipse 1050px 700px at 50% 55%, rgba(204, 145, 102, 0.09), transparent 72%),
+      radial-gradient(ellipse 950px 600px at 10% 100%, rgba(255, 240, 204, 0.07), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--color-paper-white);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* corner-bracket "status window" decoration */
+  .bracket-panel {
+    position: relative;
+  }
+
+  .bracket-panel::before,
+  .bracket-panel::after,
+  .bracket-panel > .bracket-br,
+  .bracket-panel > .bracket-bl {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+  }
+
+  .bracket-panel::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--color-slate);
+    border-left: 1px solid var(--color-slate);
+  }
+
+  .bracket-panel::after {
+    top: -1px;
+    right: -1px;
+    border-top: 1px solid var(--color-slate);
+    border-right: 1px solid var(--color-slate);
+  }
+
+  .bracket-panel > .bracket-bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 1px solid var(--color-slate);
+    border-left: 1px solid var(--color-slate);
+  }
+
+  .bracket-panel > .bracket-br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid var(--color-slate);
+    border-right: 1px solid var(--color-slate);
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

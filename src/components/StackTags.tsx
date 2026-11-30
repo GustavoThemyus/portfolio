@@ -1,0 +1,235 @@
+import {
+  siClaude,
+  siCloudflareworkers,
+  siCss,
+  siDocker,
+  siExpo,
+  siExpress,
+  siGit,
+  siGithubactions,
+  siGooglegemini,
+  siHtml5,
+  siJavascript,
+  siJsonwebtokens,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siReact,
+  siRender,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  siVite,
+  type SimpleIcon,
+} from "simple-icons"
+import AsciiArt from "./AsciiArt"
+import Reveal from "./Reveal"
+import { drawIonicColumn } from "./ionicColumn"
+
+interface Tech {
+  name: string
+  short?: string
+  icon: SimpleIcon
+  badge?: string
+}
+
+const pillars: { height: string; items: Tech[] }[] = [
+  {
+    height: "100%",
+    items: [
+      { name: "React", icon: siReact },
+      { name: "Next.js (App Router)", icon: siNextdotjs },
+      { name: "TypeScript", icon: siTypescript },
+      { name: "JavaScript", icon: siJavascript },
+    ],
+  },
+  {
+    height: "76%",
+    items: [
+      { name: "HTML5", icon: siHtml5 },
+      { name: "CSS3", icon: siCss },
+      { name: "Tailwind CSS", icon: siTailwindcss },
+    ],
+  },
+  {
+    height: "48%",
+    items: [
+      { name: "React Native", icon: siReact, badge: "RN" },
+      { name: "Expo", icon: siExpo },
+      { name: "Vite", icon: siVite },
+    ],
+  },
+  {
+    height: "48%",
+    items: [
+      { name: "Node.js", icon: siNodedotjs },
+      { name: "Express", icon: siExpress },
+      { name: "JWT", icon: siJsonwebtokens },
+    ],
+  },
+  {
+    height: "76%",
+    items: [
+      { name: "PostgreSQL", icon: siPostgresql },
+      { name: "Supabase (RLS)", icon: siSupabase },
+      { name: "MySQL", icon: siMysql },
+    ],
+  },
+  {
+    height: "100%",
+    items: [
+      { name: "Docker Compose", icon: siDocker },
+      { name: "Git", icon: siGit },
+      { name: "GitHub Actions", icon: siGithubactions },
+      { name: "Cloudflare Workers", icon: siCloudflareworkers },
+    ],
+  },
+]
+
+const floor: Tech[] = [
+  { name: "Vercel", icon: siVercel },
+  { name: "Render", icon: siRender },
+  { name: "API do Gemini", icon: siGooglegemini },
+  { name: "Claude (desenvolvimento assistido, regras versionadas, revisão de código)", short: "Claude", icon: siClaude },
+]
+
+const others = [
+  "SQL",
+  "Context API",
+  "API REST",
+  "bcrypt",
+  "RBAC",
+  "DDD",
+  "Vercel Functions",
+  "Modelagem relacional",
+  "CI/CD",
+  "Supertest",
+  "Testes de integração",
+  "Scrum",
+  "Troubleshooting",
+  "TCP/IP",
+  "Fibra óptica (GPON/FTTH)",
+  "ONU e roteadores",
+]
+
+const columnMask = "linear-gradient(to bottom, black 70%, transparent 100%)"
+
+type Side = "left" | "right" | "top"
+
+const labelPosition: Record<Side, string> = {
+  right: "left-full top-1/2 ml-3 -translate-y-1/2",
+  left: "right-full top-1/2 mr-3 -translate-y-1/2",
+  top: "bottom-full left-1/2 mb-3 -translate-x-1/2",
+}
+
+function TechTile({ tech, side }: { tech: Tech; side: Side }) {
+  const name = tech.short ?? tech.name
+  return (
+    <li
+      tabIndex={0}
+      aria-label={tech.name}
+      className="group relative flex h-14 w-14 items-center justify-center rounded-xl border-2 border-slate bg-onyx/90 shadow-[0_0_0_1px_rgba(8,8,10,0.8)] transition-colors outline-none hover:border-copper focus-visible:border-copper lg:h-16 lg:w-16"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-7 w-7 fill-silver transition-colors group-hover:fill-copper group-focus-visible:fill-copper lg:h-8 lg:w-8"
+        aria-hidden="true"
+      >
+        <path d={tech.icon.path} />
+      </svg>
+      {tech.badge && (
+        <span className="absolute right-1 bottom-0.5 font-mono text-[9px] font-semibold text-copper">{tech.badge}</span>
+      )}
+      <span
+        className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-nav border border-graphite bg-obsidian px-2 py-1 font-mono text-xs text-bone opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${labelPosition[side]}`}
+        aria-hidden="true"
+      >
+        {name}
+      </span>
+    </li>
+  )
+}
+
+export default function StackTags() {
+  const all = [...pillars.flatMap((p) => p.items), ...floor]
+
+  return (
+    <section className="mx-auto max-w-[1216px] px-6 py-10 md:py-14">
+      <div className="relative hidden h-[640px] lg:block">
+        <div className="absolute inset-0 flex items-end justify-between">
+          {[pillars.slice(0, 3), pillars.slice(3)].map((group, side) => (
+            <div key={side} className="flex h-full items-end gap-10 xl:gap-14">
+          {group.map((pillar, i) => {
+            const index = side * 3 + i
+            return (
+            <div
+              key={index}
+              className="relative flex w-[104px] justify-center hover:z-10 focus-within:z-10"
+              style={{ height: pillar.height }}
+            >
+              <AsciiArt
+                draw={drawIonicColumn}
+                cell={5}
+                low={0.08}
+                high={1}
+                intensity={0.95}
+                className="pointer-events-none absolute inset-0"
+                style={{ maskImage: columnMask, WebkitMaskImage: columnMask }}
+              />
+              <Reveal delay={index * 80} className="relative pt-[18%]">
+                <ul className="flex flex-col items-center gap-2">
+                  {pillar.items.map((tech) => (
+                    <TechTile key={tech.name} tech={tech} side={side === 0 ? "right" : "left"} />
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+            )
+          })}
+            </div>
+          ))}
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[24%] text-center">
+          <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ STACK ]</p>
+          <h2 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] text-copper [text-shadow:0_0_32px_rgba(204,145,102,0.35)]">
+            Stack
+          </h2>
+        </div>
+
+        <Reveal delay={480} className="absolute inset-x-0 bottom-6 flex justify-center">
+          <ul className="flex gap-6">
+            {floor.map((tech) => (
+              <TechTile key={tech.name} tech={tech} side="top" />
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+
+      <div className="lg:hidden">
+        <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ STACK ]</p>
+        <h2 className="mt-3 text-[clamp(2rem,4vw,3.25rem)]">Stack</h2>
+        <Reveal className="mt-8">
+          <ul className="flex flex-wrap gap-3">
+            {all.map((tech) => (
+              <TechTile key={tech.name} tech={tech} side="top" />
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-10">
+        <p className="font-mono text-[12px] font-semibold tracking-[0.08em] text-fog">[ TAMBÉM ]</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {others.map((item) => (
+            <li key={item} className="rounded-tags border border-steel px-2.5 py-1 font-mono text-xs text-fog">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  )
+}

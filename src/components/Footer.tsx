@@ -1,0 +1,38 @@
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons"
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-graphite bg-obsidian px-6 py-10">
+      <div className="mx-auto flex max-w-[1216px] flex-col items-center gap-5 text-center text-sm text-fog md:flex-row md:justify-between md:text-left">
+        <p>Gustavo Themyus, 2026.</p>
+
+        <div className="flex items-center gap-4">
+          <a
+            href="https://github.com/GustavoThemyus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Gustavo Themyus"
+            className="transition-colors hover:text-paper-white"
+          >
+            <GitHubIcon />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gustavothemyus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Gustavo Themyus"
+            className="transition-colors hover:text-paper-white"
+          >
+            <LinkedInIcon />
+          </a>
+        </div>
+
+        <p>Feito com React, Vite e Tailwind.</p>
+      </div>
+      <p className="mx-auto mt-6 max-w-[1216px] text-center text-[11px] text-smoke md:text-left">
+        Arte em domínio público: Michelangelo, A Criação de Adão (c. 1512); Busto de Aristófanes, Galeria Uffizi; Atlas,
+        em Star Lore of All Ages (1911). Ícones de tecnologia: Simple Icons (CC0).
+      </p>
+    </footer>
+  )
+}

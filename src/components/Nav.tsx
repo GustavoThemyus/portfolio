@@ -1,0 +1,42 @@
+import { Link } from "react-router-dom"
+
+const links = [
+  { href: "/#sobre", label: "Sobre" },
+  { href: "/#projetos", label: "Projetos" },
+  { href: "/#trajetoria", label: "Trajetória" },
+  { href: "/#contato", label: "Contato" },
+]
+
+export default function Nav() {
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-graphite bg-obsidian/90 backdrop-blur-sm">
+      <nav className="mx-auto flex max-w-(--breakpoint-xl) items-center justify-between px-6 py-3 lg:max-w-[1216px]">
+        <Link to="/" className="text-lg font-semibold text-paper-white">
+          Gustavo Themyus
+        </Link>
+
+        <ul className="hidden items-center gap-2 md:flex">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                to={link.href}
+                className="rounded-nav px-2.5 py-1.5 text-sm text-fog transition-colors hover:text-paper-white"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="/CV-GustavoThemyus.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-buttons border border-paper-white px-5 py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+        >
+          Currículo
+        </a>
+      </nav>
+    </header>
+  )
+}
