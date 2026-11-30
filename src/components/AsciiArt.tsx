@@ -31,11 +31,11 @@ const BRIGHT = "ABCDEFGHKMNRSWXZ0123456789#%&@$"
 
 // copper -> gold -> cream, by brightness
 const RAMP: [number, number, number][] = [
-  [92, 52, 24],
-  [160, 96, 52],
-  [204, 145, 102],
-  [232, 190, 120],
-  [255, 236, 196],
+  [116, 68, 34],
+  [190, 118, 66],
+  [232, 168, 118],
+  [252, 212, 142],
+  [255, 246, 222],
 ]
 const BUCKETS = 48
 const COLORS = Array.from({ length: BUCKETS }, (_, b) => {
@@ -48,6 +48,13 @@ const COLORS = Array.from({ length: BUCKETS }, (_, b) => {
 })
 
 const EMPTY = 0.06
+// applied to every picture: how much brighter, and how far lights and darks are pushed apart
+const EXPOSURE = 1.22
+const CONTRAST = 0.4
+// phones have 3x screens: anything lower is stretched and blurs the small letters
+const MAX_DPR = 3
+// keeps large canvases within what mobile Safari can hold
+const MAX_CANVAS_PIXELS = 8_000_000
 const FLICKER_MS = 140
 // light: small and faint, fading to nothing at its rim
 const LIGHT_RADIUS = 90
@@ -210,8 +217,8 @@ export default function AsciiArt({
     const cellH = cell
     // tiny letters need more contrast and full strength for the figures to read
     const contrast = compact ? gamma * 1.6 : gamma
-    const strength = compact ? 1 : intensity
-    const font = `500 ${cell}px "Geist Mono", ui-monospace, monospace`
+    const strength = compact ? 1 : Math.min(1, intensity * EXPOSURE)
+    const font = `600 ${cell}px "Geist Mono", ui-monospace, monospace`
     let width = 0
     let height = 0
     let cols = 0
@@ -239,7 +246,7 @@ export default function AsciiArt({
       width = rect.width
       height = rect.height
       if (width < 2 || height < 2) return false
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR, Math.sqrt(MAX_CANVAS_PIXELS / (width * height)))
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       canvas.style.width = `${width}px`
@@ -281,7 +288,9 @@ export default function AsciiArt({
       chars = new Array(cols * rows)
       for (let i = 0; i < cols * rows; i++) {
         const lum = (0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]) / 255
-        const v = Math.pow(Math.min(1, Math.max(0, (lum - low) / (high - low))), contrast)
+        const base = Math.pow(Math.min(1, Math.max(0, (lum - low) / (high - low))), contrast)
+        const curved = base + CONTRAST * (base * base * (3 - 2 * base) - base)
+        const v = Math.min(1, curved * EXPOSURE)
         values[i] = v
         chars[i] = v > EMPTY ? pickChar(v) : ""
       }
@@ -305,7 +314,7 @@ export default function AsciiArt({
       // scales with the letter's own brightness, so the picture keeps its contrast under the light
       const lv = Math.min(1, v * (1 + LIGHT_GAIN * light))
       const bucket = Math.round(lv * (BUCKETS - 1))
-      let alpha = (0.25 + 0.75 * (bucket / (BUCKETS - 1))) * (strength + (1 - strength) * 0.6 * light)
+      let alpha = (0.4 + 0.6 * (bucket / (BUCKETS - 1))) * (strength + (1 - strength) * 0.6 * light)
       ctx.fillStyle = COLORS[bucket]
       const x = (i % cols) * cellW
       const y = Math.floor(i / cols) * cellH

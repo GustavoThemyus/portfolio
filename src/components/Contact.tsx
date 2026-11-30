@@ -9,7 +9,7 @@ export default function Contact() {
       <AsciiArt
         src="/images/hands.jpg"
         cell={7}
-        compactCell={3}
+        compactCell={3.5}
         compactSrc="/images/hands-contrast.jpg"
         low={0.38}
         high={0.92}
