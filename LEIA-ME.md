@@ -37,7 +37,7 @@ imageAlt: "Descrição curta da tela mostrada",
 
 ## Foto
 
-A foto usada na seção Sobre está em `public/photos/gustavo.jpg` e é desenhada em caracteres pelo componente `AsciiArt` em `src/components/About.tsx`. Para trocar, basta substituir esse arquivo (mesmo nome).
+A seção Sobre usa `public/photos/gustavo-recorte.jpg`, um recorte de `gustavo.jpg` com cabeça e torso sobre fundo preto, desenhado em caracteres pelo componente `AsciiArt` em `src/components/About.tsx`. Para trocar, substitua o recorte (mesmo nome) por uma imagem com fundo preto.
 
 ## Arte clássica em caracteres
 

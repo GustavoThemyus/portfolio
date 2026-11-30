@@ -1,6 +1,9 @@
 import AsciiArt from "./AsciiArt"
 import Reveal from "./Reveal"
 
+// fades the shoulders and the lower torso into the page
+const portraitMask = "radial-gradient(ellipse 58% 70% at 50% 36%, black 62%, transparent 100%)"
+
 const paragraphs = [
   {
     heading: "Quem sou",
@@ -23,34 +26,23 @@ const paragraphs = [
 export default function About() {
   return (
     <section id="sobre" className="mx-auto max-w-[1216px] px-6 py-10 md:py-14">
-      <div className="flex flex-col items-center text-center">
-        <div
-          className="w-[280px] rounded-cards p-px md:w-[340px]"
-          style={{ backgroundImage: "var(--gradient-gilded)" }}
-        >
-          <div className="bracket-panel relative overflow-hidden rounded-cards bg-onyx">
-            <span className="bracket-bl" />
-            <span className="bracket-br" />
-            <AsciiArt
-              src="/photos/gustavo.jpg"
-              cell={5}
-              denseCell={4}
-              zoom={1.3}
-              focusY={0.38}
-              low={0.08}
-              high={0.71}
-              gamma={0.85}
-              label="Retrato de Gustavo Themyus desenhado com caracteres"
-              className="aspect-[4/5] w-full"
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{ boxShadow: "inset 0 0 28px 6px rgba(4, 4, 6, 0.7)" }}
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-        <h2 className="mt-8 text-[clamp(2.5rem,6vw,4.5rem)]">Sobre mim</h2>
+      <div className="relative flex h-[400px] flex-col items-center justify-end pb-[40px] text-center md:h-[620px] md:pb-[72px]">
+        <AsciiArt
+          src="/photos/gustavo-recorte.jpg"
+          cell={5}
+          denseCell={4}
+          fit="contain"
+          focusY={0}
+          low={0.08}
+          high={0.66}
+          gamma={0.85}
+          label="Retrato de Gustavo Themyus desenhado com caracteres"
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-[calc(100%+48px)] max-w-[600px] -translate-x-1/2"
+          style={{ maskImage: portraitMask, WebkitMaskImage: portraitMask }}
+        />
+        <h2 className="relative text-[clamp(2.5rem,6vw,4.5rem)] [text-shadow:0_2px_28px_rgba(8,8,10,0.95)]">
+          Sobre mim
+        </h2>
       </div>
 
       <div className="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2">
