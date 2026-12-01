@@ -14,7 +14,7 @@
   --color-silver: #c7c9d1;
   --color-bone: #e2e3e9;
   --color-paper-white: #ffffff;
-  --color-copper: #cc9166;
+  --color-copper: #cc7e44;
 
   /* Typography */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -75,9 +75,9 @@
     pointer-events: none;
     will-change: transform;
     background-image:
-      radial-gradient(ellipse 1200px 760px at 20% -5%, rgba(204, 145, 102, 0.17), transparent 72%),
+      radial-gradient(ellipse 1200px 760px at 20% -5%, rgba(204, 126, 68, 0.17), transparent 72%),
       radial-gradient(ellipse 950px 680px at 90% 8%, rgba(255, 240, 204, 0.1), transparent 74%),
-      radial-gradient(ellipse 1050px 700px at 50% 55%, rgba(204, 145, 102, 0.09), transparent 72%),
+      radial-gradient(ellipse 1050px 700px at 50% 55%, rgba(204, 126, 68, 0.09), transparent 72%),
       radial-gradient(ellipse 950px 600px at 10% 100%, rgba(255, 240, 204, 0.07), transparent 70%);
   }
 
@@ -91,7 +91,7 @@
       position: absolute;
       will-change: auto;
       background-image:
-        radial-gradient(ellipse 90% 24% at 0% 28%, rgba(204, 145, 102, 0.1), transparent),
+        radial-gradient(ellipse 90% 24% at 0% 28%, rgba(204, 126, 68, 0.1), transparent),
         radial-gradient(ellipse 90% 24% at 100% 74%, rgba(255, 240, 204, 0.06), transparent);
       background-size: 100% 1200px;
     }

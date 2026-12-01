@@ -15,19 +15,20 @@ export default function Hero() {
         className="pointer-events-none relative mt-[66px] aspect-[1600/726] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:[mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_72%,transparent_100%)]"
       />
 
-      {/* soft shade behind the text, so the bright art doesn't compete with it */}
+      {/* soft shade behind each text block, so the bright art doesn't compete with it */}
       <div
-        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_520px_380px_at_calc(50%_-_300px)_52%,rgba(8,8,10,0.85)_35%,transparent)] lg:block"
+        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_560px_300px_at_calc(50%_-_300px)_20%,rgba(8,8,10,0.7)_35%,transparent),radial-gradient(ellipse_560px_280px_at_calc(50%_-_300px)_90%,rgba(8,8,10,0.7)_35%,transparent)] lg:block"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex max-w-[1216px] flex-col justify-center px-6 pt-4 pb-10 lg:min-h-[88vh] lg:pt-28 lg:pb-20">
+      {/* wide screens: title up top, the rest at the bottom, so the middle of the fresco stays clear */}
+      <div className="relative mx-auto flex max-w-[1216px] flex-col px-6 pt-4 pb-10 lg:min-h-[100svh] lg:justify-between lg:pt-28 lg:pb-16">
         <div>
           <p className="inline-block rounded-nav bg-obsidian/85 px-1.5 py-0.5 font-mono text-[13px] font-semibold tracking-[-0.02em] text-copper">
             [ DESENVOLVEDOR ]
           </p>
 
-          <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] text-paper-white [text-shadow:0_2px_24px_rgba(8,8,10,0.9)]">
+          <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] lg:max-w-2xl lg:text-[clamp(2.5rem,4.4vw,4rem)] text-paper-white [text-shadow:0_2px_24px_rgba(8,8,10,0.9)]">
             Construo software que <span className="text-copper">funciona</span>, do banco à tela.
           </h1>
 
@@ -36,8 +37,10 @@ export default function Hero() {
             style={{ backgroundImage: "var(--gradient-gilded)" }}
             aria-hidden="true"
           />
+        </div>
 
-          <p className="mt-5 max-w-xl text-lg text-bone [text-shadow:0_1px_14px_rgba(8,8,10,1)]">
+        <div className="mt-5 lg:mt-0">
+          <p className="max-w-xl text-lg lg:max-w-md text-bone [text-shadow:0_1px_14px_rgba(8,8,10,1)]">
             Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, dois deles com domínio
             próprio, testes automatizados e deploy contínuo.
           </p>

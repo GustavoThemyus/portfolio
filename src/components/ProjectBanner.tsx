@@ -13,7 +13,7 @@ export default function ProjectBanner({ project }: { project: Project }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 80% at 78% 50%, rgba(204,145,102,0.16), transparent 70%), radial-gradient(ellipse 40% 60% at 10% 100%, rgba(255,240,204,0.05), transparent 70%)",
+            "radial-gradient(ellipse 60% 80% at 78% 50%, rgba(204,126,68,0.16), transparent 70%), radial-gradient(ellipse 40% 60% at 10% 100%, rgba(255,240,204,0.05), transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -54,7 +54,7 @@ export default function ProjectBanner({ project }: { project: Project }) {
 
         <figure className="md:justify-self-end">
           <div
-            className="rounded-cards p-px shadow-[0_24px_80px_-20px_rgba(204,145,102,0.45)] md:-rotate-2"
+            className="rounded-cards p-px shadow-[0_24px_80px_-20px_rgba(204,126,68,0.45)] md:-rotate-2"
             style={{ backgroundImage: "var(--gradient-gilded)" }}
           >
             <div className="bracket-panel overflow-hidden rounded-cards bg-obsidian">

@@ -244,7 +244,7 @@ export default function StackTags() {
 
         <div className="pointer-events-none absolute inset-x-0 top-6 text-center">
           <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">[ STACK ]</p>
-          <h2 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] text-copper [text-shadow:0_0_32px_rgba(204,145,102,0.35)]">
+          <h2 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] text-copper [text-shadow:0_0_32px_rgba(204,126,68,0.35)]">
             Stack
           </h2>
         </div>

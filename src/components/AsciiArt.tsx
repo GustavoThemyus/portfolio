@@ -31,11 +31,11 @@ const BRIGHT = "ABCDEFGHKMNRSWXZ0123456789#%&@$"
 
 // copper -> gold -> cream, by brightness
 const RAMP: [number, number, number][] = [
-  [104, 60, 29],
-  [175, 107, 59],
-  [218, 157, 110],
-  [242, 201, 131],
-  [255, 241, 209],
+  [104, 55, 19],
+  [175, 97, 39],
+  [218, 137, 73],
+  [242, 178, 87],
+  [255, 219, 139],
 ]
 const BUCKETS = 48
 const COLORS = Array.from({ length: BUCKETS }, (_, b) => {
