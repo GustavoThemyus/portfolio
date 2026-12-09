@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons"
 import LanguageSwitch from "./LanguageSwitch"
 import { useLanguage } from "../i18n/language"
+import { resumeFile } from "../i18n/resume"
 
 const links = [
   { href: "/#sobre", label: "Sobre" },
@@ -11,7 +12,7 @@ const links = [
 ]
 
 export default function Nav() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-graphite bg-obsidian/90 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-(--breakpoint-xl) items-center justify-between gap-3 px-6 py-3 lg:max-w-[1216px]">
@@ -53,7 +54,7 @@ export default function Nav() {
             <LinkedInIcon />
           </a>
           <a
-            href="/CV-GustavoThemyus.pdf"
+            href={resumeFile[lang]}
             target="_blank"
             rel="noopener noreferrer"
             className="ml-1 rounded-buttons border border-paper-white px-4 py-2 lg:px-5 lg:py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"

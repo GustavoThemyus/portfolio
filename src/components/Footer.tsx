@@ -1,5 +1,6 @@
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons"
 import { useLanguage } from "../i18n/language"
+import { resumeFile } from "../i18n/resume"
 
 export default function Footer() {
   const { t } = useLanguage()
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1216px] flex-col items-center gap-5 text-center text-sm text-fog md:flex-row md:justify-between md:text-left">
         <p>Gustavo Themyus, 2026.</p>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
           <a
             href="https://github.com/GustavoThemyus"
             target="_blank"
@@ -27,14 +28,25 @@ export default function Footer() {
           >
             <LinkedInIcon />
           </a>
-          <a
-            href="/CV-GustavoThemyus.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 rounded-buttons border border-paper-white px-5 py-2.5 font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
-          >
-            {t("Currículo")}
-          </a>
+          {/* both versions side by side, whatever language the page is in */}
+          <div className="flex gap-3">
+            {[
+              { href: resumeFile.pt, label: "Currículo (PT)", lang: "pt-BR" },
+              { href: resumeFile.en, label: "Resume (EN)", lang: "en" },
+            ].map((resume) => (
+              <a
+                key={resume.href}
+                href={resume.href}
+                hrefLang={resume.lang}
+                lang={resume.lang}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-buttons border border-paper-white px-4 py-2.5 font-medium whitespace-nowrap text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+              >
+                {resume.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <p>{t("Feito com React, Vite e Tailwind.")}</p>

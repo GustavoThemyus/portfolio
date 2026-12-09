@@ -1,5 +1,6 @@
 import AsciiArt from "./AsciiArt"
 import { useLanguage } from "../i18n/language"
+import { resumeFile } from "../i18n/resume"
 
 export default function Hero() {
   const { lang, t } = useLanguage()
@@ -64,7 +65,7 @@ export default function Hero() {
               {t("Ver projetos")}
             </a>
             <a
-              href="/CV-GustavoThemyus.pdf"
+              href={resumeFile[lang]}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-buttons border border-paper-white px-6 py-3 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
