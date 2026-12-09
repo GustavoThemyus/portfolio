@@ -28,6 +28,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import AsciiArt from "./AsciiArt"
 import Reveal from "./Reveal"
 import { drawIonicColumn } from "./ionicColumn"
+import { useLanguage } from "../i18n/language"
 
 interface Tech {
   name: string
@@ -143,7 +144,8 @@ const labelPosition: Record<Side, string> = {
 
 // hover and keyboard focus show the name; touch screens have neither, so a tap toggles it
 function TechTile({ tech, side }: { tech: Tech; side: Side }) {
-  const name = tech.short ?? tech.name
+  const { t } = useLanguage()
+  const name = t(tech.short ?? tech.name)
   const [open, setOpen] = useState(false)
   const itemRef = useRef<HTMLLIElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
@@ -173,7 +175,7 @@ function TechTile({ tech, side }: { tech: Tech; side: Side }) {
     <li ref={itemRef} className={`group relative ${open ? "z-30" : ""}`}>
       <button
         type="button"
-        aria-label={tech.name}
+        aria-label={t(tech.name)}
         onClick={() => setOpen((value) => !value)}
         onBlur={() => setOpen(false)}
         className={`relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-xl border-2 bg-onyx/90 shadow-[0_0_0_1px_rgba(8,8,10,0.8)] transition-colors outline-none hover:border-copper focus-visible:border-copper lg:h-16 lg:w-16 ${open ? "border-copper" : "border-slate"}`}
@@ -201,6 +203,7 @@ function TechTile({ tech, side }: { tech: Tech; side: Side }) {
 }
 
 export default function StackTags() {
+  const { t } = useLanguage()
   const all = [...pillars.flatMap((p) => p.items), ...floor]
 
   return (
@@ -272,11 +275,11 @@ export default function StackTags() {
       </div>
 
       <Reveal className="mt-10">
-        <p className="font-mono text-[12px] font-semibold tracking-[0.08em] text-fog">[ TAMBÉM ]</p>
+        <p className="font-mono text-[12px] font-semibold tracking-[0.08em] text-fog">{t("[ TAMBÉM ]")}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((item) => (
             <li key={item} className="rounded-tags border border-steel px-2.5 py-1 font-mono text-xs text-fog">
-              {item}
+              {t(item)}
             </li>
           ))}
         </ul>

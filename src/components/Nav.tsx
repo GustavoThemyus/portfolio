@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons"
+import LanguageSwitch from "./LanguageSwitch"
+import { useLanguage } from "../i18n/language"
 
 const links = [
   { href: "/#sobre", label: "Sobre" },
@@ -9,32 +11,34 @@ const links = [
 ]
 
 export default function Nav() {
+  const { t } = useLanguage()
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-graphite bg-obsidian/90 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-(--breakpoint-xl) items-center justify-between gap-3 px-6 py-3 lg:max-w-[1216px]">
         <Link to="/" className="text-base font-semibold whitespace-nowrap text-paper-white sm:text-lg">
-          Gustavo Themyus
+          Gustavo<span className="hidden sm:inline"> Themyus</span>
         </Link>
 
-        <ul className="hidden items-center gap-2 md:flex">
+        <ul className="hidden items-center md:flex lg:gap-2">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 to={link.href}
-                className="rounded-nav px-2.5 py-1.5 text-sm text-fog transition-colors hover:text-paper-white"
+                className="rounded-nav px-1.5 py-1.5 lg:px-2.5 text-sm text-fog transition-colors hover:text-paper-white"
               >
-                {link.label}
+                {t(link.label)}
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 lg:gap-2">
+          <LanguageSwitch />
           <a
             href="https://github.com/GustavoThemyus"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub de Gustavo Themyus"
+            aria-label={t("GitHub de Gustavo Themyus")}
             className="p-1.5 text-fog transition-colors hover:text-paper-white"
           >
             <GitHubIcon />
@@ -43,7 +47,7 @@ export default function Nav() {
             href="https://www.linkedin.com/in/gustavothemyus"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn de Gustavo Themyus"
+            aria-label={t("LinkedIn de Gustavo Themyus")}
             className="p-1.5 text-fog transition-colors hover:text-paper-white"
           >
             <LinkedInIcon />
@@ -52,9 +56,9 @@ export default function Nav() {
             href="/CV-GustavoThemyus.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 rounded-buttons border border-paper-white px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
+            className="ml-1 rounded-buttons border border-paper-white px-4 py-2 lg:px-5 lg:py-2.5 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
           >
-            Currículo
+            {t("Currículo")}
           </a>
         </div>
       </nav>

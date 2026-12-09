@@ -98,3 +98,8 @@ O projeto já está pronto para a Vercel. Como agora tem mais de uma rota (`/pro
    ```bash
    vercel --prod
    ```
+
+
+## Idiomas
+
+O botão PT/EN no topo troca o idioma na hora e a escolha fica salva no navegador. O texto em português continua escrito nos componentes e em `src/data/`; a tradução de cada frase fica em `src/i18n/en.ts`, com a frase em português como chave. Ao mudar um texto em português, atualize a chave nesse arquivo, senão ele aparece em português também no modo EN. O título do topo fica em `src/components/Hero.tsx`, e o currículo em PDF é o mesmo nos dois idiomas.

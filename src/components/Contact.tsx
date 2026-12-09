@@ -1,9 +1,11 @@
 import AsciiArt from "./AsciiArt"
 import Reveal from "./Reveal"
+import { useLanguage } from "../i18n/language"
 
 const handsMask = "radial-gradient(ellipse 70% 75% at 50% 50%, black 45%, transparent 100%)"
 
 export default function Contact() {
+  const { t } = useLanguage()
   return (
     <section id="contato" className="relative overflow-hidden">
       <AsciiArt
@@ -20,10 +22,11 @@ export default function Contact() {
 
       <div className="relative mx-auto flex max-w-[1216px] flex-col justify-center px-6 pt-2 pb-12 lg:min-h-[560px] lg:py-16">
         <Reveal className="mx-auto max-w-2xl rounded-cards border border-graphite bg-obsidian/80 px-6 py-10 text-center backdrop-blur-sm md:px-10">
-          <h2 className="text-[clamp(2rem,4vw,3.25rem)]">Vamos conversar.</h2>
+          <h2 className="text-[clamp(2rem,4vw,3.25rem)]">{t("Vamos conversar.")}</h2>
           <p className="mt-4 text-base text-fog">
-            Estou buscando minha primeira vaga como desenvolvedor júnior (web ou mobile). Se o seu time precisa de
-            alguém que entrega e aprende rápido, fale comigo.
+            {t(
+              "Estou buscando minha primeira vaga como desenvolvedor júnior (web ou mobile). Se o seu time precisa de alguém que entrega e aprende rápido, fale comigo.",
+            )}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">

@@ -1,6 +1,8 @@
 import AsciiArt from "./AsciiArt"
+import { useLanguage } from "../i18n/language"
 
 export default function Hero() {
+  const { lang, t } = useLanguage()
   return (
     <section className="relative overflow-hidden">
       <AsciiArt
@@ -25,11 +27,19 @@ export default function Hero() {
       <div className="relative mx-auto flex max-w-[1216px] flex-col px-6 pt-4 pb-10 lg:min-h-[100svh] lg:justify-between lg:pt-28 lg:pb-16">
         <div>
           <p className="inline-block rounded-nav bg-obsidian/85 px-1.5 py-0.5 font-mono text-[13px] font-semibold tracking-[-0.02em] text-copper">
-            [ DESENVOLVEDOR ]
+            {t("[ DESENVOLVEDOR ]")}
           </p>
 
           <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] lg:max-w-2xl lg:text-[clamp(2.5rem,4.4vw,4rem)] text-paper-white [text-shadow:0_2px_24px_rgba(8,8,10,0.9)]">
-            Construo software que <span className="text-copper">funciona</span>, do banco à tela.
+            {lang === "en" ? (
+              <>
+                I build software that <span className="text-copper">works</span>, from database to screen.
+              </>
+            ) : (
+              <>
+                Construo software que <span className="text-copper">funciona</span>, do banco à tela.
+              </>
+            )}
           </h1>
 
           <div
@@ -41,8 +51,9 @@ export default function Hero() {
 
         <div className="mt-5 lg:mt-0">
           <p className="max-w-xl text-lg lg:max-w-md text-bone [text-shadow:0_1px_14px_rgba(8,8,10,1)]">
-            Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, dois deles com domínio
-            próprio, testes automatizados e deploy contínuo.
+            {t(
+              "Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, dois deles com domínio próprio, testes automatizados e deploy contínuo.",
+            )}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -50,7 +61,7 @@ export default function Hero() {
               href="#projetos"
               className="rounded-buttons bg-paper-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
             >
-              Ver projetos
+              {t("Ver projetos")}
             </a>
             <a
               href="/CV-GustavoThemyus.pdf"
@@ -58,7 +69,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="rounded-buttons border border-paper-white px-6 py-3 text-sm font-medium text-paper-white transition-colors hover:bg-paper-white hover:text-black"
             >
-              Currículo
+              {t("Currículo")}
             </a>
           </div>
 

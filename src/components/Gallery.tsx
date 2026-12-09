@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import type { GalleryImage } from "../data/projects"
+import { useLanguage } from "../i18n/language"
 
 export default function Gallery({ images, layout = "wide" }: { images: GalleryImage[]; layout?: "phone" | "wide" }) {
+  const { t } = useLanguage()
   const [open, setOpen] = useState<number | null>(null)
 
   const close = useCallback(() => setOpen(null), [])
@@ -40,7 +42,7 @@ export default function Gallery({ images, layout = "wide" }: { images: GalleryIm
                 phone ? "aspect-[9/19]" : "aspect-video"
               }`}
             >
-              <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={img.src} alt={t(img.alt)} loading="lazy" className="h-full w-full object-cover object-top" />
             </button>
           </li>
         ))}
@@ -52,17 +54,17 @@ export default function Gallery({ images, layout = "wide" }: { images: GalleryIm
           className="fixed inset-0 z-[60] flex items-center justify-center bg-obsidian/95 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={images[open].alt}
+          aria-label={t(images[open].alt)}
           onClick={close}
         >
           <img
             src={images[open].src}
-            alt={images[open].alt}
+            alt={t(images[open].alt)}
             className="max-h-[85vh] max-w-full rounded-cards border border-graphite object-contain"
             onClick={(e) => e.stopPropagation()}
           />
           <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-fog">
-            {open + 1} / {images.length} · {images[open].alt}
+            {open + 1} / {images.length} · {t(images[open].alt)}
           </p>
           <button
             type="button"
@@ -71,7 +73,7 @@ export default function Gallery({ images, layout = "wide" }: { images: GalleryIm
               step(-1)
             }}
             className="absolute left-3 top-1/2 -translate-y-1/2 rounded-buttons border border-steel px-4 py-3 text-paper-white transition-colors hover:border-paper-white md:left-8"
-            aria-label="Imagem anterior"
+            aria-label={t("Imagem anterior")}
           >
             ←
           </button>
@@ -82,7 +84,7 @@ export default function Gallery({ images, layout = "wide" }: { images: GalleryIm
               step(1)
             }}
             className="absolute right-3 top-1/2 -translate-y-1/2 rounded-buttons border border-steel px-4 py-3 text-paper-white transition-colors hover:border-paper-white md:right-8"
-            aria-label="Próxima imagem"
+            aria-label={t("Próxima imagem")}
           >
             →
           </button>
@@ -90,9 +92,9 @@ export default function Gallery({ images, layout = "wide" }: { images: GalleryIm
             type="button"
             onClick={close}
             className="absolute top-5 right-5 rounded-buttons border border-steel px-4 py-2 text-sm text-paper-white transition-colors hover:border-paper-white"
-            aria-label="Fechar"
+            aria-label={t("Fechar")}
           >
-            Fechar
+            {t("Fechar")}
           </button>
         </div>,
           document.body,
