@@ -10,7 +10,7 @@ export default function Projects() {
       <p className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-fog">{t("[ PROJETOS ]")}</p>
       <h2 className="mt-3 max-w-2xl text-[clamp(2rem,4vw,3.25rem)]">{t("Projetos")}</h2>
 
-      <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+      <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-4 xl:grid-cols-5">
         {projects.map((project, index) => (
           <Reveal key={project.slug} delay={index * 80} className="h-full">
             <ProjectCard project={project} />

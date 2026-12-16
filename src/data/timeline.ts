@@ -10,9 +10,9 @@ export interface TimelineItem {
 export const timelineItems: TimelineItem[] = [
   {
     period: "2026",
-    title: "Garage64 e projetos próprios",
+    title: "Garage64, Vestiarium e projetos próprios",
     description:
-      "Mobile com IA, contas e CI. Jan a nov de 2026.",
+      "Mobile com IA, contas e CI, e back-end em Java no Vestiarium. Jan a dez de 2026.",
   },
   {
     period: "Mar a nov 2026",

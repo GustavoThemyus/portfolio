@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom"
 import Gallery from "../components/Gallery"
+import ProjectSections from "../components/ProjectSections"
 import ProjectBanner from "../components/ProjectBanner"
 import Reveal from "../components/Reveal"
 import { projects } from "../data/projects"
@@ -89,6 +90,8 @@ export default function ProjectPage() {
           </div>
         </Reveal>
       </div>
+
+      {project.sections && <ProjectSections sections={project.sections} />}
 
       {project.gallery && project.gallery.length > 0 && (
         <Reveal className="mt-14">

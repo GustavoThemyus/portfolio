@@ -16,6 +16,15 @@ export interface ProjectBanner {
   ascii?: boolean
 }
 
+export interface ProjectSection {
+  title: string
+  note?: string
+  paragraphs?: string[]
+  items?: string[]
+  ordered?: boolean
+  table?: { head: string[]; rows: string[][] }
+}
+
 export interface Project {
   slug: string
   eyebrow: string
@@ -24,6 +33,7 @@ export interface Project {
   stack?: string[]
   stats?: ProjectStat[]
   highlights?: string[]
+  sections?: ProjectSection[]
   image?: string
   imageAlt?: string
   banner?: ProjectBanner
@@ -35,6 +45,233 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    "slug": "vestiarium",
+    "banner": {
+      "src": "/prints/banners/vestiarium.webp",
+      "alt": "Tela de escolha do look, com a IA sugerindo o Dia de escritório e explicando o motivo",
+      "caption": "A IA escolhe o look do dia e explica o motivo",
+      "chips": [
+        "128 testes no back-end",
+        "58 rotas na API",
+        "Recorte de fundo no próprio aparelho"
+      ]
+    },
+    "eyebrow": "PWA FULL STACK",
+    "title": "Vestiarium",
+    "description": "Guarda-roupa digital em PWA, full stack, que ajuda a decidir o que vestir. Nasceu de um problema real e está aberto para qualquer pessoa usar.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Gemini"
+    ],
+    "stats": [
+      {
+        "value": "128",
+        "label": "testes no back-end"
+      },
+      {
+        "value": "58",
+        "label": "rotas na API"
+      }
+    ],
+    "highlights": [
+      "Sugestão de looks por regras de dress code, faixa térmica, terceira peça, combinação de cores e peças paradas há mais tempo, sempre com o motivo",
+      "Recorte do fundo no próprio aparelho com o modelo U²-Netp (ONNX Runtime Web), sem enviar a foto a terceiros para isso",
+      "Camadas: a base aguenta o lugar quente e a terceira peça resolve o lugar frio",
+      "Agenda de 30 dias, um look por dia, com aviso de peças indisponíveis",
+      "IA opcional: preenche a peça pela foto, sugere nomes e dicas, escolhe o look de um dia e refaz a foto como de catálogo",
+      "PWA instalável, em português e inglês, com tema claro e escuro"
+    ],
+    "sections": [
+      {
+        "title": "Para quem e por quê",
+        "paragraphs": [
+          "Minha namorada, a Fernanda, precisava escolher uma roupa que funcionasse no mesmo dia para o escritório, frio e formal, e para a faculdade, quente e informal. Criei o Vestiarium para isso: ele conhece as peças dela, sabe o que está disponível, entende o dress code e o clima de cada lugar e respeita o gosto de cores. Começou para uma pessoa e hoje está aberto para qualquer um."
+        ],
+        "table": {
+          "head": [
+            "",
+            "Escritório",
+            "Faculdade"
+          ],
+          "rows": [
+            [
+              "Clima",
+              "frio",
+              "quente"
+            ],
+            [
+              "Formalidade",
+              "dress code (sem camiseta)",
+              "informal"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Como o app resolve",
+        "items": [
+          "Só considera peças disponíveis",
+          "Cada ocasião tem dress code e ambiente térmico, e um look pode atender mais de uma ocasião ao mesmo tempo",
+          "Trabalha com camadas, para o mesmo look servir no calor e no frio",
+          "Respeita o gosto de cores e aprende com o que é aceito ou recusado",
+          "Permite planejar os dias na agenda"
+        ]
+      },
+      {
+        "title": "Peças e looks",
+        "items": [
+          "Cadastro pela câmera ou galeria, com modo sequência",
+          "Foto padronizada: endireitada, moldura 4:5, sombra e até 300 KB",
+          "Cor sugerida a partir da foto",
+          "Busca, filtros combináveis, etiquetas e controle de disponibilidade",
+          "Catálogos editáveis: categorias, cores, estampas, tecidos, mangas e ocasiões",
+          "Montagem manual com validação: peça única, uma bolsa, até três acessórios",
+          "Opção de considerar a previsão do tempo (Open-Meteo)",
+          "Favoritos, registro de uso e estatísticas",
+          "Aprendizado por contagem de preferências e vereditos entre pares de peças"
+        ]
+      },
+      {
+        "title": "Inteligência artificial (opcional)",
+        "items": [
+          "Preenche os detalhes da peça a partir da foto",
+          "Sugere nomes e uma dica para o look",
+          "Escolhe o look de um dia e explica o motivo",
+          "Gera os lembretes da semana",
+          "Refaz a foto da peça como foto de catálogo, com instruções diferentes para cada tipo de peça"
+        ]
+      },
+      {
+        "title": "Conta e experiência",
+        "items": [
+          "E-mail e senha (o login com Google está no código, mas não ativado no app publicado), foto de perfil, troca entre contas e exclusão da conta",
+          "Instalável no celular (PWA), mobile-first, com barra de navegação flutuante",
+          "Português e inglês, tema claro e escuro, identidade visual própria",
+          "Animações de transição e carregamento em esqueleto"
+        ]
+      },
+      {
+        "title": "Tecnologias por camada",
+        "table": {
+          "head": [
+            "Camada",
+            "Tecnologias"
+          ],
+          "rows": [
+            [
+              "Front-end",
+              "TypeScript, Next.js 16 (App Router), React 19 (React Compiler), Tailwind CSS 4, TanStack Query, React Hook Form, Zod, Service Worker"
+            ],
+            [
+              "Back-end",
+              "Java 21, Spring Boot 4, Spring Security, JWT, Spring Data JPA, JDBC, Bean Validation, API REST"
+            ],
+            [
+              "Banco",
+              "PostgreSQL 16, migrações com Flyway"
+            ],
+            [
+              "IA",
+              "ONNX Runtime Web (U²-Netp), Google Gemini, FLUX.2 klein no Cloudflare Workers AI"
+            ],
+            [
+              "Testes",
+              "JUnit, Testcontainers"
+            ],
+            [
+              "Infra",
+              "Docker, Vercel (front), Render (API), Neon (banco), GitHub, GitHub Actions"
+            ],
+            [
+              "Ferramentas",
+              "Claude Code como assistente de desenvolvimento"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Decisões e desafios técnicos",
+        "items": [
+          "Regras no servidor: o motor de sugestão é código puro, separado do banco, e testado regra a regra",
+          "Explicável antes de “inteligente”: as sugestões principais são por regras e mostram o motivo; a IA é um complemento que pode ser desligado, e o usuário confirma o que ela propõe",
+          "IA sem custo: modelos gratuitos, limite de pedidos por usuário e modelo reserva quando o principal falha",
+          "Privacidade no recorte: o fundo é removido no próprio celular",
+          "Fotos no Postgres: comprimidas no aparelho, dispensam um serviço de armazenamento separado",
+          "Servidor gratuito e fraco: a partida caiu de 135 s para cerca de 38 s, em um teste com CPU limitada, com class data sharing e ajustes na JVM; depois da limpeza, cerca de 35 s",
+          "Enxugamento: retirada de dependências e código sem uso, com o pacote do servidor de 64,6 MB para 56,7 MB",
+          "Refatoração: o código passou para inglês, mantendo o banco em português e redirecionando os endereços antigos"
+        ]
+      },
+      {
+        "title": "Números",
+        "note": "Conferidos em 16/12/2026",
+        "items": [
+          "128 testes automatizados no back-end, sem falhas",
+          "58 rotas na API",
+          "20 tabelas e 17 migrações",
+          "Cerca de 5,6 mil linhas de Java, 3 mil linhas de testes e 7,9 mil linhas no front",
+          "Levantamento de requisitos com 34 requisitos funcionais e 26 regras de negócio"
+        ]
+      },
+      {
+        "title": "Linha do tempo",
+        "ordered": true,
+        "items": [
+          "Requisitos levantados com a Fernanda (documento de 24/09/2026)",
+          "Base: autenticação e peças",
+          "Catálogo, looks, agenda e publicação",
+          "Sugestão por regras, aprendizado e clima",
+          "Identidade visual, contas, foto padronizada e animações",
+          "Inglês, recorte com modelo próprio no aparelho e IA",
+          "Limpeza, documentação e README"
+        ]
+      }
+    ],
+    "image": "/prints/vestiarium.webp",
+    "imageAlt": "Grade de peças do guarda-roupa no app Vestiarium",
+    "gallery": [
+      {
+        "src": "/prints/vestiarium/01.webp",
+        "alt": "Vestiarium: Peças do guarda-roupa"
+      },
+      {
+        "src": "/prints/vestiarium/02.webp",
+        "alt": "Vestiarium: Peça nova já recortada do fundo"
+      },
+      {
+        "src": "/prints/vestiarium/03.webp",
+        "alt": "Vestiarium: Montagem de um look com prévia"
+      },
+      {
+        "src": "/prints/vestiarium/04.webp",
+        "alt": "Vestiarium: Sugestão de look com o motivo"
+      },
+      {
+        "src": "/prints/vestiarium/05.webp",
+        "alt": "Vestiarium: Agenda com os looks da semana"
+      },
+      {
+        "src": "/prints/vestiarium/06.webp",
+        "alt": "Vestiarium: IA escolhendo um look e explicando o motivo"
+      },
+      {
+        "src": "/prints/vestiarium/07.webp",
+        "alt": "Vestiarium: Dica de uso de um look"
+      },
+      {
+        "src": "/prints/vestiarium/08.webp",
+        "alt": "Vestiarium: Peças no tema escuro"
+      }
+    ],
+    "galleryLayout": "phone",
+    "liveUrl": "https://vestiarium.vercel.app",
+    "repoUrl": "https://github.com/GustavoThemyus/vestiarium"
+  },
   {
     slug: "garage64",
     banner: {

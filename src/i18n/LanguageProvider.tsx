@@ -5,7 +5,7 @@ import { LanguageContext, type Language } from "./language"
 const STORAGE_KEY = "lang"
 const TITLE = "Gustavo Themyus, Desenvolvedor"
 const DESCRIPTION =
-  "Gustavo Themyus, desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, com testes automatizados e deploy contínuo."
+  "Gustavo Themyus, desenvolvedor em React, Next.js, Node.js, Java e TypeScript. Cinco projetos no ar, com testes automatizados e deploy contínuo."
 
 function savedLanguage(): Language {
   try {

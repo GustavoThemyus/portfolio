@@ -53,7 +53,7 @@ export default function Hero() {
         <div className="mt-5 lg:mt-0">
           <p className="max-w-xl text-lg lg:max-w-md text-bone [text-shadow:0_1px_14px_rgba(8,8,10,1)]">
             {t(
-              "Desenvolvedor em React, Next.js, Node.js e TypeScript. Quatro projetos no ar, dois deles com domínio próprio, testes automatizados e deploy contínuo.",
+              "Desenvolvedor em React, Next.js, Node.js, Java e TypeScript. Cinco projetos no ar, dois deles com domínio próprio, testes automatizados e deploy contínuo.",
             )}
           </p>
 

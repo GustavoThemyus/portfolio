@@ -8,7 +8,7 @@ const portraitMask = "radial-gradient(ellipse 58% 70% at 50% 36%, black 62%, tra
 const paragraphs = [
   {
     heading: "Quem sou",
-    text: "Tenho 19 anos, moro em João Pessoa e sou desenvolvedor júnior focado em web e mobile. Escrevo em JavaScript e TypeScript com React, Next.js, React Native, Node.js e PostgreSQL.",
+    text: "Tenho 19 anos, moro em João Pessoa e sou desenvolvedor júnior focado em web e mobile. Escrevo em JavaScript e TypeScript com React, Next.js, React Native, Node.js e PostgreSQL. No back-end, também uso Java com Spring Boot.",
   },
   {
     heading: "O que faço",
