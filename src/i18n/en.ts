@@ -216,7 +216,7 @@ export const en: Record<string, string> = {
   "Guarda-roupa digital em PWA, full stack, que ajuda a decidir o que vestir. Nasceu de um problema real e está aberto para qualquer pessoa usar.": "A full stack digital wardrobe PWA that helps decide what to wear. It started from a real problem and is open for anyone to use.",
   "PWA FULL STACK": "FULL STACK PWA",
   "Grade de peças do guarda-roupa no app Vestiarium": "Wardrobe item grid in the Vestiarium app",
-  "Tela de escolha do look, com a IA sugerindo o Dia de escritório e explicando o motivo": "Outfit picker screen, with the AI suggesting the office day look and explaining why",
+  "Tela de escolha do look, com a IA sugerindo o Jantar especial e explicando o motivo": "Outfit picker screen, with the AI suggesting the special dinner look and explaining why",
   "A IA escolhe o look do dia e explica o motivo": "The AI picks the look of the day and explains why",
   "128 testes no back-end": "128 back-end tests",
   "58 rotas na API": "58 API routes",

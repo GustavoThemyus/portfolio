@@ -49,7 +49,7 @@ export const projects: Project[] = [
     "slug": "vestiarium",
     "banner": {
       "src": "/prints/banners/vestiarium.webp",
-      "alt": "Tela de escolha do look, com a IA sugerindo o Dia de escritório e explicando o motivo",
+      "alt": "Tela de escolha do look, com a IA sugerindo o Jantar especial e explicando o motivo",
       "caption": "A IA escolhe o look do dia e explica o motivo",
       "chips": [
         "128 testes no back-end",
