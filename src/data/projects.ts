@@ -90,7 +90,7 @@ export const projects: Project[] = [
       {
         "title": "Para quem e por quê",
         "paragraphs": [
-          "Minha namorada, a Fernanda, precisava escolher uma roupa que funcionasse no mesmo dia para o escritório, frio e formal, e para a faculdade, quente e informal. Criei o Vestiarium para isso: ele conhece as peças dela, sabe o que está disponível, entende o dress code e o clima de cada lugar e respeita o gosto de cores. Começou para uma pessoa e hoje está aberto para qualquer um."
+          "A ideia veio de um problema prático: escolher uma roupa que funcione no mesmo dia para o escritório, frio e formal, e para a faculdade, quente e informal. Criei o Vestiarium para isso: ele conhece as peças do guarda-roupa, sabe o que está disponível, entende o dress code e o clima de cada lugar e respeita o gosto de cores de quem usa. Está aberto para qualquer pessoa."
         ],
         "table": {
           "head": [
@@ -222,7 +222,7 @@ export const projects: Project[] = [
         "title": "Linha do tempo",
         "ordered": true,
         "items": [
-          "Requisitos levantados com a Fernanda (documento de 24/09/2026)",
+          "Levantamento de requisitos (documento de 24/09/2026)",
           "Base: autenticação e peças",
           "Catálogo, looks, agenda e publicação",
           "Sugestão por regras, aprendizado e clima",
